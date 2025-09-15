@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Wellness Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Student Wellness</h1>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email">College ID / Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <div class="login-footer">
+                    <p>New here? <a href="#" id="showRegister">Create Account</a></p>
+                </div>
+                
+                <!-- Debug Info -->
+                <div style="margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 5px; font-size: 12px;">
+                    <strong>Debug Info:</strong><br>
+                    <button onclick="testLogin()" style="margin: 5px; padding: 5px 10px;">Test Login</button>
+                    <button onclick="testRecommendations()" style="margin: 5px; padding: 5px 10px;">Test Recommendations</button>
+                    <button onclick="resetData()" style="margin: 5px; padding: 5px 10px;">Reset Data</button>
+                    <div id="debugInfo"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="registerScreen" class="screen">
+        <div class="register-container">
+            <div class="register-card">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Create Profile</h1>
+                </div>
+                <form id="registerForm" class="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="collegeId">College ID</label>
+                            <input type="text" id="collegeId" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course">Course</label>
+                            <select id="course" required>
+                                <option value="">Select Course</option>
+                                <option value="computer-science">Computer Science</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="medicine">Medicine</option>
+                                <option value="business">Business</option>
+                                <option value="arts">Arts</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year</label>
+                            <select id="year" required>
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="goals">Goals (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="academic-excellence">
+                                <span>Academic Excellence</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="stress-management">
+                                <span>Stress Management</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="time-management">
+                                <span>Time Management</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="social-connections">
+                                <span>Social Connections</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Create Profile</button>
+                </form>
+                <div class="register-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardScreen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Student Wellness</span>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span id="userName">John Doe</span>
+                    <span class="user-level">Level 2</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <button class="logout-btn" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="#" class="menu-item active" data-section="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="menu-item" data-section="mood">
+                        <i class="fas fa-heart"></i>
+                        <span>Mood Check</span>
+                    </a>
+                    <a href="#" class="menu-item" data-section="study">
+                        <i class="fas fa-book"></i>
+                        <span>Study Hub</span>
+                    </a>
+                    <a href="#" class="menu-item" data-section="wellness">
+                        <i class="fas fa-spa"></i>
+                        <span>Wellness</span>
+                    </a>
+                    <a href="#" class="menu-item" data-section="leaderboard">
+                        <i class="fas fa-trophy"></i>
+                        <span>Leaderboard</span>
+                    </a>
+                    <a href="#" class="menu-item" data-section="admin">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section active">
+                    <div class="dashboard-header">
+                        <h1>Welcome back, <span id="dashboardUserName">John</span>!</h1>
+                        <p>How are you feeling today?</p>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card mood-card">
+                            <h3>Today's Mood</h3>
+                            <div class="mood-display">
+                                <div class="mood-emoji" id="currentMood">😊</div>
+                                <div class="mood-text">Happy</div>
+                            </div>
+                            <button class="btn-secondary" onclick="showSection('mood')">Check Mood</button>
+                        </div>
+
+                        <div class="card points-card">
+                            <h3>Your Progress</h3>
+                            <div class="points-display">
+                                <div class="points-number" id="currentPoints">245</div>
+                                <div class="points-label">Points</div>
+                            </div>
+                            <div class="level-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <span class="progress-text">Level 2 - 45%</span>
+                            </div>
+                        </div>
+
+                        <div class="card streak-card">
+                            <h3>Study Streak</h3>
+                            <div class="streak-display">
+                                <div class="streak-number" id="currentStreak">7</div>
+                                <div class="streak-label">Days</div>
+                            </div>
+                            <div class="streak-fire">🔥</div>
+                        </div>
+
+                        <div class="card tasks-card">
+                            <h3>Today's Tasks</h3>
+                            <div class="task-list" id="todayTasks">
+                                <div class="task-item completed">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Complete Math assignment</span>
+                                </div>
+                                <div class="task-item">
+                                    <i class="far fa-circle"></i>
+                                    <span>Review Physics notes</span>
+                                </div>
+                                <div class="task-item">
+                                    <i class="far fa-circle"></i>
+                                    <span>Write journal entry</span>
+                                </div>
+                            </div>
+                            <button class="btn-secondary" onclick="showSection('study')">Manage Tasks</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-recommendations">
+                        <h3>Personalized Recommendations</h3>
+                        <div class="recommendations-grid" id="recommendations">
+                            <div class="recommendation-card">
+                                <i class="fas fa-video"></i>
+                                <h4>Stress Relief Video</h4>
+                                <p>5-minute breathing exercise</p>
+                            </div>
+                            <div class="recommendation-card">
+                                <i class="fas fa-music"></i>
+                                <h4>Focus Playlist</h4>
+                                <p>Study music for concentration</p>
+                            </div>
+                            <div class="recommendation-card">
+                                <i class="fas fa-users"></i>
+                                <h4>Peer Support</h4>
+                                <p>Connect with study groups</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mood Check Section -->
+                <div id="mood" class="content-section">
+                    <div class="section-header">
+                        <h1>Mood Check</h1>
+                        <p>How are you feeling right now?</p>
+                    </div>
+
+                    <div class="mood-quiz">
+                        <div class="quiz-step active" id="moodStep1">
+                            <h3>Quick Mood Check</h3>
+                            <div class="mood-slider-container">
+                                <label>Overall Mood</label>
+                                <div class="mood-slider">
+                                    <span class="mood-label">😢</span>
+                                    <input type="range" id="moodSlider" min="1" max="5" value="3" class="slider">
+                                    <span class="mood-label">😊</span>
+                                </div>
+                                <div class="mood-value" id="moodValue">Neutral</div>
+                            </div>
+                            <button class="btn-primary" onclick="nextMoodStep()">Next</button>
+                        </div>
+
+                        <div class="quiz-step" id="moodStep2">
+                            <h3>Energy Level</h3>
+                            <div class="mood-slider-container">
+                                <label>How energetic do you feel?</label>
+                                <div class="mood-slider">
+                                    <span class="mood-label">😴</span>
+                                    <input type="range" id="energySlider" min="1" max="5" value="3" class="slider">
+                                    <span class="mood-label">⚡</span>
+                                </div>
+                                <div class="mood-value" id="energyValue">Moderate</div>
+                            </div>
+                            <button class="btn-primary" onclick="nextMoodStep()">Next</button>
+                        </div>
+
+                        <div class="quiz-step" id="moodStep3">
+                            <h3>Stress Level</h3>
+                            <div class="mood-slider-container">
+                                <label>How stressed do you feel?</label>
+                                <div class="mood-slider">
+                                    <span class="mood-label">😌</span>
+                                    <input type="range" id="stressSlider" min="1" max="5" value="3" class="slider">
+                                    <span class="mood-label">😰</span>
+                                </div>
+                                <div class="mood-value" id="stressValue">Moderate</div>
+                            </div>
+                            <button class="btn-primary" onclick="completeMoodCheck()">Complete</button>
+                        </div>
+
+                        <div class="quiz-step" id="moodResults">
+                            <h3>Mood Analysis Complete!</h3>
+                            <div class="mood-result">
+                                <div class="mood-emoji-large" id="resultEmoji">😊</div>
+                                <div class="mood-description" id="moodDescription">
+                                    You're feeling positive today! Great energy and manageable stress levels.
+                                </div>
+                            </div>
+                            <div class="mood-recommendations" id="moodRecommendations">
+                                <h4>Personalized Recommendations:</h4>
+                                <ul id="moodRecList">
+                                    <li>Try a 10-minute meditation session</li>
+                                    <li>Listen to your favorite upbeat playlist</li>
+                                    <li>Connect with friends for a study session</li>
+                                </ul>
+                            </div>
+                            <button class="btn-primary" onclick="showSection('dashboard')">Back to Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Hub Section -->
+                <div id="study" class="content-section">
+                    <div class="section-header">
+                        <h1>Study Hub</h1>
+                        <p>Manage your tasks and earn points!</p>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="card task-manager">
+                            <h3>Task Manager</h3>
+                            <div class="task-input">
+                                <input type="text" id="newTask" placeholder="Add a new task...">
+                                <button class="btn-primary" onclick="addTask()">Add Task</button>
+                            </div>
+                            <div class="task-list" id="taskList">
+                                <!-- Tasks will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="card points-breakdown">
+                            <h3>Points Breakdown</h3>
+                            <div class="points-list">
+                                <div class="point-item">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span>Daily Login</span>
+                                    <span class="point-value">+5</span>
+                                </div>
+                                <div class="point-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Complete Task</span>
+                                    <span class="point-value">+10</span>
+                                </div>
+                                <div class="point-item">
+                                    <i class="fas fa-book"></i>
+                                    <span>Journal Entry</span>
+                                    <span class="point-value">+8</span>
+                                </div>
+                                <div class="point-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>Help Peers</span>
+                                    <span class="point-value">+12</span>
+                                </div>
+                                <div class="point-item">
+                                    <i class="fas fa-fire"></i>
+                                    <span>Weekly Streak</span>
+                                    <span class="point-value">+50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card badges">
+                            <h3>Your Badges</h3>
+                            <div class="badges-grid" id="badgesGrid">
+                                <div class="badge earned">
+                                    <i class="fas fa-star"></i>
+                                    <span>Focus Novice</span>
+                                </div>
+                                <div class="badge earned">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Consistency Achiever</span>
+                                </div>
+                                <div class="badge locked">
+                                    <i class="fas fa-crown"></i>
+                                    <span>Study Master</span>
+                                </div>
+                                <div class="badge locked">
+                                    <i class="fas fa-medal"></i>
+                                    <span>Campus Champion</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wellness Section -->
+                <div id="wellness" class="content-section">
+                    <div class="section-header">
+                        <h1>Wellness Hub</h1>
+                        <p>Take care of your mental health and well-being</p>
+                    </div>
+
+                    <div class="wellness-grid">
+                        <div class="card journal">
+                            <h3>Daily Journal</h3>
+                            <div class="journal-input">
+                                <textarea id="journalEntry" placeholder="How was your day? What are you grateful for?"></textarea>
+                                <button class="btn-primary" onclick="saveJournalEntry()">Save Entry</button>
+                            </div>
+                            <div class="journal-entries" id="journalEntries">
+                                <!-- Journal entries will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="card chatbot">
+                            <h3>AI Wellness Assistant</h3>
+                            <div class="api-key-section" id="apiKeySection" style="display: none;">
+                                <div class="api-key-input">
+                                    <label for="openaiKey">OpenAI API Key (Optional):</label>
+                                    <input type="password" id="openaiKey" placeholder="sk-..." style="width: 100%; margin: 5px 0;">
+                                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                                        <button class="btn-primary" onclick="saveApiKey()" style="padding: 8px 16px;">Save Key</button>
+                                        <button class="btn-secondary" onclick="hideApiKeySection()" style="padding: 8px 16px;">Cancel</button>
+                                    </div>
+                                    <p style="font-size: 12px; color: #666; margin-top: 10px;">
+                                        Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a>. 
+                                        Without a key, the bot will use local responses.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="chat-container">
+                                <div class="chat-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <span id="chatStatus">🤖 AI Assistant Ready</span>
+                                    <button class="btn-secondary" onclick="toggleApiKeySection()" style="padding: 4px 8px; font-size: 12px;">⚙️ Settings</button>
+                                </div>
+                                <div class="chat-messages" id="chatMessages">
+                                    <div class="message bot-message">
+                                        <div class="message-content">
+                                            Hi! I'm your AI wellness assistant. I can help with study tips, stress management, mood support, and more. How can I support you today?
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="quick-actions">
+                                    <button class="quick-btn" onclick="sendQuickMessage('I feel stressed about exams')">😰 Exam Stress</button>
+                                    <button class="quick-btn" onclick="sendQuickMessage('I need study motivation')">📚 Study Help</button>
+                                    <button class="quick-btn" onclick="sendQuickMessage('I feel lonely')">🤗 Social Support</button>
+                                    <button class="quick-btn" onclick="sendQuickMessage('I need time management tips')">⏰ Time Management</button>
+                                </div>
+                                <div class="chat-input">
+                                    <input type="text" id="chatInput" placeholder="Type your message...">
+                                    <button class="btn-primary" onclick="sendMessage()">Send</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card peer-support">
+                            <h3>Peer Support</h3>
+                            <div class="support-groups">
+                                <div class="group-item">
+                                    <h4>Study Stress Support</h4>
+                                    <p>Connect with peers dealing with exam stress</p>
+                                    <button class="btn-secondary">Join Group</button>
+                                </div>
+                                <div class="group-item">
+                                    <h4>Motivation Boosters</h4>
+                                    <p>Share achievements and motivate each other</p>
+                                    <button class="btn-secondary">Join Group</button>
+                                </div>
+                                <div class="group-item">
+                                    <h4>Time Management Tips</h4>
+                                    <p>Learn and share productivity strategies</p>
+                                    <button class="btn-secondary">Join Group</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Section -->
+                <div id="leaderboard" class="content-section">
+                    <div class="section-header">
+                        <h1>Leaderboard</h1>
+                        <p>See how you rank among your peers</p>
+                    </div>
+
+                    <div class="leaderboard-container">
+                        <div class="leaderboard-card">
+                            <div class="leaderboard-header">
+                                <h3>Weekly Rankings</h3>
+                                <div class="ranking-filters">
+                                    <button class="filter-btn active">All Time</button>
+                                    <button class="filter-btn">This Week</button>
+                                    <button class="filter-btn">This Month</button>
+                                </div>
+                            </div>
+                            <div class="leaderboard-list" id="leaderboardList">
+                                <!-- Leaderboard will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard Section -->
+                <div id="admin" class="content-section">
+                    <div class="section-header">
+                        <h1>Admin Dashboard</h1>
+                        <p>Analytics and insights for college administrators</p>
+                    </div>
+
+                    <div class="admin-grid">
+                        <div class="card mood-analytics">
+                            <h3>Mood Distribution</h3>
+                            <div class="chart-container">
+                                <canvas id="moodChart" width="400" height="300"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card engagement-trends">
+                            <h3>Engagement Trends</h3>
+                            <div class="chart-container">
+                                <canvas id="engagementChart" width="400" height="300"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card stress-heatmap">
+                            <h3>Stress Heatmap</h3>
+                            <div class="heatmap-container">
+                                <div class="heatmap-grid" id="stressHeatmap">
+                                    <!-- Heatmap will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card key-metrics">
+                            <h3>Key Metrics</h3>
+                            <div class="metrics-grid">
+                                <div class="metric-item">
+                                    <div class="metric-value">1,247</div>
+                                    <div class="metric-label">Active Users</div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-value">78%</div>
+                                    <div class="metric-label">Engagement Rate</div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-value">4.2</div>
+                                    <div class="metric-label">Avg Mood Score</div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-value">156</div>
+                                    <div class="metric-label">Support Sessions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
